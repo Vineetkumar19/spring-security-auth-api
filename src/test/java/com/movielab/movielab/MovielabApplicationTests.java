@@ -1,0 +1,13 @@
+package com.movielab.movielab;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class MovielabApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
