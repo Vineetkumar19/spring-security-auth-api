@@ -2,19 +2,25 @@ package com.movielab.movielab.util;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
 
-import static java.security.KeyRep.Type.SECRET;
-
 @Component
 public class JwtUtil {
 
-  private static final String SECRET = "CHANGE_ME_SET_JWT_SECRET_ENV";
   private static final long EXPIRATION = 1000 * 60 * 60 * 24;
-  private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
+  private final Key key;
+
+  // The signing secret comes from the JWT_SECRET environment variable (see application.properties).
+  public JwtUtil(@Value("${jwt.secret}") String secret) {
+      if (secret == null || secret.getBytes().length < 32) {
+          throw new IllegalStateException("Set the JWT_SECRET environment variable (at least 32 characters).");
+      }
+      this.key = Keys.hmacShaKeyFor(secret.getBytes());
+  }
 
   public String generateToken(String email, String role){
       return Jwts.builder()

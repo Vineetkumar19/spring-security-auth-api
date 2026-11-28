@@ -134,3 +134,10 @@ ADMIN-only functionality is checked using the role stored in the JWT.
 - DTOs
 - Custom exceptions
 - REST API development
+
+## Configuration
+
+Set these environment variables before running (never write them into the code):
+
+- `DB_PASSWORD`: your MySQL password
+- `JWT_SECRET`: any random string of at least 32 characters
